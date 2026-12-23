@@ -1,6 +1,45 @@
 ---
-name: "龙头猎手"
-description: "A股龙头战法决策助手，提供龙头识别、买点判断、持仓决策、仓位计算、交易复盘、市场环境评估六大模块。当用户提及龙头股、涨停板、龙头战法，或询问某只股票能否买入/卖出/持有/复盘/大盘环境时调用。"
+name: skill-dragon-head-hunter
+description: Run a six-module A-share market-leader (龙头战法) quantitative review covering leader scoring, concept heat, LHB seat structure, position sizing, market regime, and post-trade review. Use when reviewing A-share limit-up leaders and market sentiment regimes.
+quantSkills:
+  schema_version: "2.0.0"
+  organization: quantskills
+  organization_url: https://github.com/quantskills
+  repository: skill-dragon-head-hunter
+  repository_url: https://github.com/quantskills/skill-dragon-head-hunter
+  project_type: skill
+  license: GPL-3.0-only
+  maintainer: LiangShuYuan / 易斋
+  catalog:
+    category: "03"
+    subcategory: 03.a-share-equity
+  workflow:
+    primary_stage: reporting
+    workflow_stages:
+    - feature-engineering
+    - evaluation
+    - risk
+    - reporting
+  tags:
+  - a-share
+  - limit-up
+  - sector-leader
+  - lhb
+  - trade-review
+  requires: []
+  summary_zh: 基于量化规则的 A 股龙头战法六大模块复盘工具，涵盖龙头评分、概念热度、龙虎榜席位与市场环境评估。
+  summary_en: Six-module A-share market-leader review skill covering leader scoring, concept heat, LHB seat analysis, and market regime diagnostics.
+  status: active
+  validation_level: listed
+  maintainer_type: community
+  platforms:
+  - cursor
+  - claude-code
+  - codex
+  - hermes
+  - openclaw
+  interface:
+    mode: natural-language
 ---
 
 # 龙头猎手 — A股龙头战法决策助手
@@ -368,3 +407,14 @@ pip install -r requirements.txt
     ├── lhb_analyzer.py       # 龙虎榜分析
     └── market_env.py        # 模块六：市场环境评估
 ```
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：A-share daily/intraday price, limit-up board, sector/concept, and Dragon-Tiger List (LHB) data accessed via configured market data client (`scripts/data_client.py`).
+- **核心假设**：Board height, sector breadth, and historical LHB seat behavior reflect short-term A-share momentum structure.
+- **关键参数**：Scoring weights, consecutive limit-up thresholds, sector heat cutoffs, and drawdown/risk-budget rules in `scripts/`.
+- **适用限制**：High-momentum limit-up stocks exhibit extreme gap risk, sudden limit-downs, and liquidity dry-ups that rule scores cannot prevent.
+- **风险边界**：Strictly a research and post-trade review framework; outputs (including any buy/hold/sell rule labels) are analytical exercises and not investment advice.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **易斋** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。

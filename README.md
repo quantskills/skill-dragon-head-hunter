@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # 龙头猎手 · A 股龙头战法决策 Skill
 
 > 六大模块的龙头战法决策助手，所有判断均可被数据与规则复现。
@@ -54,3 +56,14 @@ python scripts/dragon_scorer.py --symbol 000001.SZ --theme 国家级 --market-he
 
 本项目仅提供分析框架与概率判断，不构成投资建议。
 龙头战法在极端行情（股灾、流动性危机）中可能完全失效。用户自担交易风险。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：A-share daily/intraday price, limit-up board, sector/concept, and Dragon-Tiger List (LHB) data accessed via configured market data client (`scripts/data_client.py`).
+- **核心假设**：Board height, sector breadth, and historical LHB seat behavior reflect short-term A-share momentum structure.
+- **关键参数**：Scoring weights, consecutive limit-up thresholds, sector heat cutoffs, and drawdown/risk-budget rules in `scripts/`.
+- **适用限制**：High-momentum limit-up stocks exhibit extreme gap risk, sudden limit-downs, and liquidity dry-ups that rule scores cannot prevent.
+- **风险边界**：Strictly a research and post-trade review framework; outputs (including any buy/hold/sell rule labels) are analytical exercises and not investment advice.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **易斋** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
